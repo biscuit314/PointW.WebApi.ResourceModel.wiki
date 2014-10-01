@@ -9,7 +9,7 @@ Just name the link relation with a fully qualified name, e.g.
 
 Or you can add the qualifier to the Resource's `Relations` property:
 
-    person.Relations.AddQualifier("pointw", "http://example.org/relations/{rel}");
+    person.Relations.AddQualifier("eg", "http://example.org/relations/{rel}");
 
 Now that the Resource has this qualifier, you can build link relations like this:
 
@@ -23,12 +23,12 @@ That's all you have to worry about at Resource modelling time.  The formatter wi
       "_links": {
         "curies": [
           {
-            "name": "pointw",
-            "href": "http://api.PointW.WebApi.com/relations/{rel}",
+            "name": "eg",
+            "href": "http://example.org/relations/{rel}",
             "templated": true
           }
         ],
-        "pointw:foobar": {
+        "eg:foobar": {
           "href": "http://example.org/api/foobar/321"
         },
         "self": {
