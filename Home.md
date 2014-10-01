@@ -81,7 +81,7 @@ Moving on... A person may own a car (just one for now to keep it simple).  So I 
 		public string SerialNumber { get; set; }
 	}
 
-and (again to keep it simple) here is the ***CarController***
+and (again to keep it simple) here is the **CarController**
 
     public class CarController : ApiController
     {
@@ -105,13 +105,13 @@ and (again to keep it simple) here is the ***CarController***
 
 I can now add car ownership to the **Person** model:
 
-	public class Person
-	{
-		public string Name { get; set; }
-		public string Address { get; set; }
-		public string Phone { get; set; }
-                public int MyCarId { get; set; }
-	}
+    public class Person
+    {
+        public string Name { get; set; }
+        public string Address { get; set; }
+        public string Phone { get; set; }
+        public int MyCarId { get; set; }
+    }
 
 And for the sake of this demo, adjust the **PersonController** dictionary:
 
