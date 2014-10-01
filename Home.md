@@ -143,17 +143,17 @@ Now have Person and Car inherit from Resource (I know, I know, inheritance.  Thi
 
 	public class Person : Resource
 	{
-		public string Name { get; set; }
-		public string Address { get; set; }
-		public string Phone { get; set; }
-                public int MyCarId { get; set; }
+            public string Name { get; set; }
+            public string Address { get; set; }
+            public string Phone { get; set; }
+            public int MyCarId { get; set; }
 	}
 ...
 	public class Car : Resource
 	{
-		public string Make { get; set; }
-		public string Model { get; set; }
-		public string SerialNumber { get; set; }
+            public string Make { get; set; }
+            public string Model { get; set; }
+            public string SerialNumber { get; set; }
 	}
 
 When we deliver a Person resource, we want the representation to contain, not the ID of the Car the person owns, but a link to GET that car ourselves.  This is easy.  In the PersonController class, change the Get method as follows:
