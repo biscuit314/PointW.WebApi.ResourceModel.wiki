@@ -139,24 +139,24 @@ After adding PointW.WebApi.ResourceModel to your web api project, add the HAL fo
 
 _(Note: in practice I set Indent = true only #if DEBUG)_
 
-Now have Person and Car inherit from Resource (I know, I know, inheritance.  This will likely be changed to composition in a future release).
+Now have **Person** and **Car** inherit from **Resource**
 
-	public class Person : Resource
-	{
-            public string Name { get; set; }
-            public string Address { get; set; }
-            public string Phone { get; set; }
-            public int MyCarId { get; set; }
-	}
+    public class Person : Resource
+    {
+        public string Name { get; set; }
+        public string Address { get; set; }
+        public string Phone { get; set; }
+        public int MyCarId { get; set; }
+    }
 ...
-	public class Car : Resource
-	{
-            public string Make { get; set; }
-            public string Model { get; set; }
-            public string SerialNumber { get; set; }
-	}
+    public class Car : Resource
+    {
+        public string Make { get; set; }
+        public string Model { get; set; }
+        public string SerialNumber { get; set; }
+    }
 
-When we deliver a Person resource, we want the representation to contain, not the ID of the Car the person owns, but a link to GET that car ourselves.  This is easy.  In the PersonController class, change the Get method as follows:
+When we deliver a **Person** resource, we want the representation to contain, not the ID of the car the person owns, but a _link_ so the client can GET the **Car** resource.  This is easy.  In the **PersonController** class, change the Get method as follows:
 
         [Route("api/person/{personId}", Name = "GetPersonById")]
         public IHttpActionResult Get(int personId)
@@ -177,9 +177,9 @@ When we deliver a Person resource, we want the representation to contain, not th
             return Ok(person);
         }
 
-The key to the Resource model is the Relations property.  Each Resource can have a list of other resources related to it.  In this case a Person is related to a Car, and we have just added a link from Person to the resource of Car she owns.
+The heart of the Resource model is the Relations property.  Each Resource can have a list of other resources related to it.  In this case a **Person** is related to a **Car**, and we have just added a link from **Person** to the resource of **Car** she owns.
 
-If we do a GET on /api/person/1 now, we get this:
+Now when GET **api/person/1** this is what we receive:
 
     {
       "name": "John Doe",
@@ -196,19 +196,19 @@ This is much nicer:
 * JSON is in camelCase
 * representation is in HAL format
 * null values do not appear in the representation (you can override this with the [AlwaysShow] attribute)
-* The client can RESTfully navigate from this resource to the Car resource by dereferencing the *car* link relation
+* The client can navigate from this resource to the **Car** resource by dereferencing the "car" link relation
 
 We can tidy things up a bit:  We don't really need or want "myCarId" to appear in the representation.  We can model this by applying an attribute to that property:
 
-	public class Person : Resource
-	{
-		public string Name { get; set; }
-		public string Address { get; set; }
-		public string Phone { get; set; }
+    public class Person : Resource
+    {
+        public string Name { get; set; }
+        public string Address { get; set; }
+        public string Phone { get; set; }
 
-                [NeverShow]
-                public int MyCarId { get; set; }
-	}
+        [NeverShow]
+        public int MyCarId { get; set; }
+    }
 
 Then we should add a "self" link relation to the Get() method of the PersonController:
 
@@ -218,8 +218,7 @@ Then we should add a "self" link relation to the Get() method of the PersonContr
             Href = Url.Link("GetPersonById", new { personId = personId })
         });
 
-
-And now we do a GET on /api/person/1 and see that we have arrived at our goal:
+GET **/api/person/1** and see that we have arrived at our goal:
 
 	{
 	  "name": "John Doe",
@@ -231,6 +230,6 @@ And now we do a GET on /api/person/1 and see that we have arrived at our goal:
 		"self": {
 		  "href": "http://example.org/api/person/1"
 		}
-	  }
+	    }
 	}
 
