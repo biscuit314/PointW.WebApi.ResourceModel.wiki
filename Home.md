@@ -42,7 +42,7 @@ That's all you have to worry about at Resource modelling time.  The formatter wi
 
 If the media type does not support curries, the link relation would simply be named something like `http://example.org/relations/foobar`
 
-### Embeded resources
+### Embedded resources
 If you want to save clients the trouble of dereferencing a link relation just to get a commonly accessed value, you can embed a resource and provide that value.
 
 For example, let's say we've found most clients traverse from Person to Car just to get the model of the car (e.g. Mustang).  We can embed a Car property into the `Person` class:
