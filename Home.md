@@ -123,7 +123,7 @@ And for the sake of this demo, adjust the **PersonController** dictionary:
 
 Predictably, doing a GET on, say /api/person/1 now looks like this:
 
-   {"Name":"John Doe","Address":"123 Main St.","Phone":null,"MyCarId":1}
+    {"Name":"John Doe","Address":"123 Main St.","Phone":null,"MyCarId":1}
 
 ## You can call me HAL
 As of this writing, this project contains only one media type formatter: HAL  Let's see how this project takes the Person / Car model, makes it more RESTful, and streams out respresentations in the HAL format.
