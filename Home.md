@@ -67,8 +67,9 @@ I run this, do a GET request on **/api/person/1**, which gives the following:
     {"Name":"John Doe","Address":"123 Main St.","Phone":null}
 
 Nice, but there are a couple observations:
-* JSON is traditionally camelCase.  I wish it was "name":"Michael Ottoson"
+* JSON is traditionally camelCase.  I wish it was "name":"John Doe"
 * This person doesn't have a phone.  I would like to omit null fields.
+* How do I provide link relations?
 
 ### Baby you can drive my car
 Moving on... A person may own a car (just one for now to keep it simple).  So I define a **Car** as:
