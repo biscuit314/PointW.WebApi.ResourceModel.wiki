@@ -126,7 +126,7 @@ Predictably, doing a GET on, say /api/person/1 now looks like this:
     {"Name":"John Doe","Address":"123 Main St.","Phone":null,"MyCarId":1}
 
 ## You can call me HAL
-As of this writing, this project contains only one media type formatter: HAL  Let's see how this project takes the Person / Car model, makes it more RESTful, and streams out respresentations in the HAL format.
+As of this writing, this project contains only one media type formatter: <a href="http://stateless.co/hal_specification.html">HAL</a>  Let's see how this project takes the Person / Car model, makes it more RESTful, and streams out respresentations in the HAL format.
 
 After adding PointW.WebApi.ResourceModel to your web api project, add the HAL formatter to your config section.
 
@@ -148,7 +148,9 @@ Now have **Person** and **Car** inherit from **Resource**
         public string Phone { get; set; }
         public int MyCarId { get; set; }
     }
+
 ...
+
     public class Car : Resource
     {
         public string Make { get; set; }
@@ -232,4 +234,3 @@ GET **/api/person/1** and see that we have arrived at our goal:
 		}
 	    }
 	}
-
