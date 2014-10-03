@@ -40,7 +40,7 @@ That's all you have to worry about at Resource modelling time.  The formatter wi
       }
     }
 
-If the media type does not support curries, the link relation would simply be named something like `http://example.org/relations/foobar`
+If the media type does not support curries, the link relation would simply be named something like `http://example.org/relations/foobar`.  XML flavoured media types can use this as to build an `xmlns`
 
 ### Embedded resources
 If you want to save clients the trouble of dereferencing a link relation just to get a commonly accessed value, you can embed a resource and provide that value.
