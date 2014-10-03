@@ -16,7 +16,7 @@ Or you can add the qualifier to the Resource's `Relations` property:
 
 Now that the Resource has this qualifier, you can build link relations like this:
 
-    person.Relations.Add("pointw:foobar", GetLink());
+    person.Relations.Add("eg:foobar", GetLink());
 
 That's all you have to worry about at Resource modelling time.  The formatter will use this information and create qualified link relations using the capabilities of the media type.  For example, HAL would emit the following:
 
