@@ -4,7 +4,7 @@ Adding this page really quickly - more prettiness to come.
 **Please look at the Tests to see what else this library can do**
 
 ### Qualified link relations
-If a Resource class will use qualified link relations you have two options:
+If a `Resource` class will use qualified link relations you have two options:
 
 Just name the link relation with a fully qualified name, e.g.
 
