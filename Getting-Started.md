@@ -1,6 +1,6 @@
-The following walks through the evolution of a very simple resource model.  This will demonstrate how this project improves already cool out of the box stuff that Web Api comes with.  This is just an illustration, with lots of details like database access, exception handling left out.
+The following walks through the evolution of a very simple resource model.  This will demonstrate how this project improves already cool out of the box stuff that Web API comes with.  This is just an illustration, with lots of details like database access, exception handling left out.
 
-Our goal:  when the system receives a GET request for a Person resource, we want to respond with a representation formatted according to the HAL specification.  For example, if John Doe has a Mustang, we may see get a representation like this:
+The goal of this walk-through:  When the system receives a GET request for a Person resource, we want to respond with a representation formatted according to the HAL specification.  For example, if John Doe has a Mustang, we may see get a representation like this:
 
 	{
 	  "name": "John Doe",
