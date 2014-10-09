@@ -47,7 +47,45 @@ To take control of formatting, first clear all the existing formatters.  Then yo
     config.Formatters.Clear();
     config.Formatters.Add(new HalJsonMediaTypeFormatter());
 
-Now, the only formatter your service will use is the HAL formatter, and that will be your default media type for all requests.  Any object you return that inherits from `Resource` or that implements `IResource` will be properly formatted as HAL.  Any requests, no matter what the client puts in the `Accept:` header, or even if they do not provide an `Accept:` header, will be formatted in HAL
+Now, the only formatter your service will use is the HAL formatter, and that will be your default media type for all requests.  Any object you return that inherits from `Resource` or that implements `IResource` will be properly formatted as HAL.  Any requests, no matter what the client puts in the `Accept:` header, or even if they do not provide an `Accept:` header, will be formatted in HAL.
+
+## Make it pretty
+The JSON based formatters (HAL, Collection+JSON, and the built in JsonMediaTypeFormatter) allow you to specifiy indenting.  With indenting off you get this:
+
+    {"name":"Pat Smith","_links":{"self":{"href":"http://example.org/api/person/1"}}}
+
+This is good for machine-to-machine production systems as it contains fewer bytes.
+
+But if the response body is going to be handled by a human (say debugging, or in QA, or in a machine-to-human system) then indenting makes it easier to read.
+
+To format, say HAL, with indenting:
+
+    config.Formatters.Clear();
+    config.Formatters.Add(new HalJsonMediaTypeFormatter{ Indent = true });
+
+Now you get this:
+
+    {
+      "name": "Pat Smith",
+      "_links": {
+        "self": {
+          "href": "http://example.org/api/person/1"
+        }
+      }
+    }
+
+If you want indented while debugging but not-indented with a release build:
+
+    var indent = false;
+
+    #if DEBUG
+        indent = true;
+    #endif
+
+    config.Formatters.Clear();
+    config.Formatters.Add(new HalJsonMediaTypeFormatter{ Indent = indent });
+
+
 
 ## Combinations
 If you want to support both HAL and Collection+JSON:
@@ -69,23 +107,28 @@ If you would rather serve Collection+JSON by default unless the client asks spec
 In other words, order matters.
 
 ## Strictly speaking
-What if you want to offer HAL strictly, that is the client must supply the `Accept: application/hal+json` header?
+What if you want to only respond for media types that you strictly support?  That is if the client asks for anything but what you've configured, you want to tell them "No can do" with a `406 Not Acceptible`, instead of trying to respond with a different media type.  If they don't pick anything, no problem - supply the default.  But you don't want to offer this media type if they asked for that.
 
-You can tell the config object to use strict matching on content negotiation by replacing the loose `IContentNegotiator` with a strict one.  Easier shown than described:
+You can tell the config object to use strict matching on content negotiation by replacing the loose `IContentNegotiator` with a strict one.  It's easier to show you the code than to talk about it:
 
-    config.Services.Replace(typeof(IContentNegotiator), new DefaultContentNegotiator(excludeMatchOnTypeOnly: true));
+    config.Services.Replace(typeof(IContentNegotiator),new DefaultContentNegotiator(excludeMatchOnTypeOnly: true));
 
 So now if your formatter configuration looks like this...
 
-    config.Services.Replace(typeof(IContentNegotiator), new DefaultContentNegotiator(excludeMatchOnTypeOnly: true));
+    config.Services.Replace(typeof(IContentNegotiator),new DefaultContentNegotiator(excludeMatchOnTypeOnly: true));
     config.Formatters.Clear();
     config.Formatters.Add(new HalJsonMediaTypeFormatter());
     config.Formatters.Add(new CollectionJsonMediaTypeFormatter());
 
-...then your client must always supply an `Accept:` header that matches a media type you supply, or else she will get a `406 Not Acceptible` response.
+...then a client must either 
+* supply `Accept: application/hal+json` to make it explict the client wants HAL
+* supply `Accpet: application/vnd.collection+json` to pick Collection+JSON
+* not supply an `Accept:` header at all - they'll get HAL by default (because it is configured first)
+
+Any other media-type in the `Accept:` header will result in a `406 Not Acceptible` response.
 
 ## Loosen up
-So we can be strict, but we can be loose as well.  If you want to supply a HAL formatted response even if the client asks for only application/json:
+So we can be strict if you need to be, but we can be loose as well.  If you want to supply a HAL formatted response even if the client asks for only application/json:
 
     config.Formatters.Clear();
     config.Formatters.Add(new HalJsonMediaTypeFormatter(asJson: true));
