@@ -2,6 +2,8 @@ The wiki is under heavy construction, slowly getting better, stronger, faster.  
 
 [[Getting Started]]
 
+[[Configuration]]
+
 [[Features]]
 
 [[Acknowledgements]]
