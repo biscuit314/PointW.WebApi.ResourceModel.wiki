@@ -1,13 +1,13 @@
-As you know, you can configure your Web API in a number of ways.  This section deals with configuring the Media Type Formatters that come wtih PointW.WebApi.ResourceModel.
+As you know, you can configure your Web API service in a number of ways.  This section deals with configuring the Media Type Formatters that come wtih PointW.WebApi.ResourceModel.
 
 Remember the goal: 
-* You model your resources without (much) thinking about media types
+* You model your resources without thinking (much) about media types
 * You configure the server to determine which media types are available
 * Clients use content negotiation to select which type they want.
 
 <img src="https://github.com/biscuit314/PointW.WebApi.ResourceModel/blob/master/docs/img/overview.png"></img>
 
-As of this writing, configuration is all or nothing.  That is either you support HAL or you don't.  In later versions you can be more selective (e.g. these resource can be HAL and/or Collection+Json, that resource is Siren, etc.)
+As of this writing, configuration is all or nothing.  That is either you support HAL or you don't.  In later versions you can be more selective (e.g. these resource can be HAL and/or Collection+Json, that resource is Siren, etc.)  This page will be updated when that functionality is available.
 
 > *For more details about how configuration and content negotiation work together, look at the tests in* ***PointW.WebApi.MediaTypeFormatters.Config.Tests***
 
@@ -35,19 +35,19 @@ In the sections that follow, I will simply use an object named `config` which is
 ## Formatters
 If you do nothing, the config object already has four built-in formatters all ready to go.
 
-* JsonMediaTypeFormatter - serializes/deserializes your objects to/from application/json
-* XmlMediaTypeFormatter - serializes/deserializes your objects to/from application/xml
-* FormUrlEncodedMediaTypeFormatter - for handling HTML form URL-encoded data
-* JQueryMvcFormUrlEncodedFormatter - deserializes application/x-www-form-urlencoded requests to your objects
+* **JsonMediaTypeFormatter** - serializes/deserializes your objects to/from `application/json`
+* **XmlMediaTypeFormatter** - serializes/deserializes your objects to/from `application/xml`
+* **FormUrlEncodedMediaTypeFormatter** - for handling HTML form URL-encoded data
+* **JQueryMvcFormUrlEncodedFormatter** - deserializes `application/x-www-form-urlencoded` requests to your objects
 
-These formatters are powerful and have some configuration options.  But none are hypermedia.  That's where this project comes in.
+These formatters are powerful and have some configuration options.  But none provide hypermedia - at least not in a standard way.  That's where this project comes in.
 
 To take control of formatting, first clear all the existing formatters.  Then you can add one or more formatters as you wish:
 
     config.Formatters.Clear();
     config.Formatters.Add(new HalJsonMediaTypeFormatter());
 
-Now, the only formatter your service will use is the HAL formatter, and that will be your default media type for all requests.  Any object you return that inherits from `Resource` or that implements `IResource` will be properly formatted as HAL.  Any requests, no matter what the client puts in the `Accept:` header, or even if they do not provide an `Accept:` header, will be formatted in HAL.
+Now, the only formatter your service will use is the HAL formatter, and that will be your default media type for all requests/responses.  Any object you return that inherits from `Resource` or that implements `IResource` will be properly formatted as HAL.  Any requests, no matter what the client puts in the `Accept:` header, or even if they do not provide an `Accept:` header, will be formatted in HAL.
 
 ## Make it pretty
 The JSON based formatters (HAL, Collection+JSON, and the built in JsonMediaTypeFormatter) allow you to specifiy indenting.  With indenting off you get this:
@@ -74,7 +74,7 @@ Now you get this:
       }
     }
 
-If you want indented while debugging but not-indented with a release build:
+If you want indenting for debug builds and not-indented for release builds:
 
     var indent = false;
 
@@ -85,8 +85,6 @@ If you want indented while debugging but not-indented with a release build:
     config.Formatters.Clear();
     config.Formatters.Add(new HalJsonMediaTypeFormatter{ Indent = indent });
 
-
-
 ## Combinations
 If you want to support both HAL and Collection+JSON:
 
@@ -94,7 +92,7 @@ If you want to support both HAL and Collection+JSON:
     config.Formatters.Add(new HalJsonMediaTypeFormatter());
     config.Formatters.Add(new CollectionJsonMediaTypeFormatter());
 
-Now if the client doesn't pick a media type, they get HAL.  The service will provide Collection+JSON on request.  A client requests this by providing and accept header like this:
+Now if the client doesn't pick a media type, they get HAL.  This is because HAL is configured first.  The service will provide Collection+JSON on request.  A client requests Collection+JSON by providing and accept header in the request, like this:
 
     Accept: application/vnd.collection+json
 
