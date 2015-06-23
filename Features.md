@@ -73,7 +73,7 @@ Then in the `PersonController`'s `Get()` method (ultra simple here to demonstrat
                 Href = Url.Link("GetCarById", new { carId = person.MyCarId })
             });
 
-        person.MyCarId = new Car {Model = car.Model};
+        person.Car = new Car {Model = car.Model};
 
         return Ok(person);
     }
